@@ -1,0 +1,22 @@
+{% extends 'sinf/base.html' %}
+
+{% block content %}
+<h2 class="section-title">📰 Blog postlar</h2>
+
+<div class="card-grid">
+    {% for blog in blogs %}
+    <div class="card blog-card" onclick="window.location.href='{% url 'sinf:blog_detail' blog.pk %}'">
+        {% if blog.rasm %}
+        <img src="{{ blog.rasm.url }}" alt="{{ blog.sarlavha }}">
+        {% endif %}
+        <h3>{{ blog.sarlavha }}</h3>
+        <p style="font-size: 0.9em; color: #999; margin-bottom: 10px;">
+            {{ blog.muallif }} • {{ blog.yaratilgan_sana|date:"d.m.Y" }}
+        </p>
+        <p>{{ blog.matn|truncatewords:30 }}</p>
+    </div>
+    {% empty %}
+    <p>Hozircha blog postlar qo'shilmagan.</p>
+    {% endfor %}
+</div>
+{% endblock %}

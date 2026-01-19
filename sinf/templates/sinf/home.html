@@ -1,0 +1,49 @@
+{% extends 'sinf/base.html' %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>O'quvchilar soni</h3>
+        <div class="number">{{ students_count }}</div>
+    </div>
+
+    <div class="stat-card">
+        <h3>O'rtacha ball</h3>
+        <div class="number">{{ avg_percentage }}%</div>
+    </div>
+
+    <div class="stat-card">
+        <h3>Fanlar soni</h3>
+        <div class="number">{{ subjects_count }}</div>
+    </div>
+</div>
+
+<h2 class="section-title">📊 Fanlar</h2>
+<div class="subject-grid">
+    {% for subject in subjects %}
+    <div class="subject-item">
+        <h3>{{ subject.nomi }}</h3>
+        {% if subject.rasm %}
+        <img src="{{ subject.rasm.url }}" alt="{{ subject.nomi }}" style="width: 100%; height: 100px; object-fit: cover; border-radius: 10px; margin-top: 15px;">
+        {% endif %}
+    </div>
+    {% empty %}
+    <p>Hozircha fanlar qo'shilmagan.</p>
+    {% endfor %}
+</div>
+
+{% if recent_blogs %}
+<h2 class="section-title" style="margin-top: 50px;">📰 So'nggi yangiliklar</h2>
+<div class="card-grid">
+    {% for blog in recent_blogs %}
+    <div class="card blog-card" onclick="window.location.href='{% url 'sinf:blog_detail' blog.pk %}'">
+        {% if blog.rasm %}
+        <img src="{{ blog.rasm.url }}" alt="{{ blog.sarlavha }}">
+        {% endif %}
+        <h3>{{ blog.sarlavha }}</h3>
+        <p>{{ blog.matn|truncatewords:20 }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'sinf/base.html' %}
+
+{% block content %}
+<h2 class="section-title">🖼️ {{ rasm.nom }}</h2>
+
+<div style="text-align: center; margin: 30px 0;">
+    <img src="{{ rasm.rasm.url }}" alt="{{ rasm.nom }}" style="max-width: 100%; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+</div>
+
+<div style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 30px; border-radius: 15px; margin: 30px 0;">
+    <p style="font-size: 1.2em; color: #333;"><strong>Nomi:</strong> {{ rasm.nom }}</p>
+    <p style="font-size: 1.1em; color: #666;"><strong>Qo'shilgan sana:</strong> {{ rasm.created|date:"d.m.Y H:i" }}</p>
+</div>
+
+<div style="margin-top: 30px; text-align: center;">
+    <a href="{% url 'sinf:rasmlar' %}" class="nav-btn">⬅️ Orqaga</a>
+</div>
+{% endblock %}

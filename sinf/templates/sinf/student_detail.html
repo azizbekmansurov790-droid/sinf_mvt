@@ -1,0 +1,36 @@
+{% extends 'sinf/base.html' %}
+
+{% block content %}
+<h2 class="section-title">👨‍🎓 {{ student.ism }} {{ student.familiya }}</h2>
+
+<div style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 30px; border-radius: 15px; margin-bottom: 30px;">
+    <p style="font-size: 1.1em; color: #333;"><strong>Yosh:</strong> {{ student.yosh }}</p>
+    {% if student.manzil %}
+    <p style="font-size: 1.1em; color: #333;"><strong>Manzil:</strong> {{ student.manzil }}</p>
+    {% endif %}
+    {% if student.telefon %}
+    <p style="font-size: 1.1em; color: #333;"><strong>Telefon:</strong> {{ student.telefon }}</p>
+    {% endif %}
+</div>
+
+<h3 class="section-title">📚 Fanlar bo'yicha natijalar</h3>
+
+<div class="subject-grid">
+    {% for result in results %}
+    <div class="subject-item">
+        <h3>{{ result.subject.nomi }}</h3>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ result.percentage }}%;">
+                {{ result.percentage }}%
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>Hozircha natijalar yo'q.</p>
+    {% endfor %}
+</div>
+
+<div style="margin-top: 30px; text-align: center;">
+    <a href="{% url 'sinf:students_list' %}" class="nav-btn">⬅️ Orqaga</a>
+</div>
+{% endblock %}

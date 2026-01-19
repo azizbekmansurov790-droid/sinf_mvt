@@ -1,0 +1,20 @@
+{% extends 'sinf/base.html' %}
+
+{% block content %}
+<h2 class="section-title">👨‍🎓 O'quvchilar ro'yxati</h2>
+
+<div class="student-list">
+    {% for data in students_data %}
+    <div class="student-item" onclick="window.location.href='{% url 'sinf:student_detail' data.student.pk %}'">
+        <div class="student-name">
+            {{ data.student.ism }} {{ data.student.familiya }}
+        </div>
+        <div class="student-percentage">
+            {{ data.avg_percentage }}%
+        </div>
+    </div>
+    {% empty %}
+    <p>Hozircha o'quvchilar qo'shilmagan.</p>
+    {% endfor %}
+</div>
+{% endblock %}
